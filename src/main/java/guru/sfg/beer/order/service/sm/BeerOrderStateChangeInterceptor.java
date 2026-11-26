@@ -1,3 +1,11 @@
+/*
+ * В Spring State Machine 3.x / 4.x у метода preStateChange изменилась сигнатура —
+ * в конце добавился пятый параметр StateMachine<S, E> rootStateMachine (корневая машина состояний).
+ * Кроме того, в Spring Data JPA 3.x метод beerOrderRepository.getOne(...) помечен
+ * как устаревший (@Deprecated) — его лучше сразу заменить на getReferenceById(...)
+ * (или findById(...)).
+ */
+
 package guru.sfg.beer.order.service.sm;
 
 import guru.sfg.beer.order.service.domain.BeerOrder;
@@ -30,7 +38,11 @@ public class BeerOrderStateChangeInterceptor extends StateMachineInterceptorAdap
 
     @Transactional
     @Override
-    public void preStateChange(State<BeerOrderStatusEnum, BeerOrderEventEnum> state, Message<BeerOrderEventEnum> message, Transition<BeerOrderStatusEnum, BeerOrderEventEnum> transition, StateMachine<BeerOrderStatusEnum, BeerOrderEventEnum> stateMachine) {
+    public void preStateChange(State<BeerOrderStatusEnum, BeerOrderEventEnum> state,
+                               Message<BeerOrderEventEnum> message,
+                               Transition<BeerOrderStatusEnum, BeerOrderEventEnum> transition,
+                               StateMachine<BeerOrderStatusEnum, BeerOrderEventEnum> stateMachine,
+                               StateMachine<BeerOrderStatusEnum, BeerOrderEventEnum> rootStateMachine) {
         log.debug("Pre-State Change");
 
         Optional.ofNullable(message)
@@ -38,7 +50,7 @@ public class BeerOrderStateChangeInterceptor extends StateMachineInterceptorAdap
                 .ifPresent(orderId -> {
                     log.debug("Saving state for order id: " + orderId + " Status: " + state.getId());
 
-                    BeerOrder beerOrder = beerOrderRepository.getOne(UUID.fromString(orderId));
+                    BeerOrder beerOrder = beerOrderRepository.getReferenceById(UUID.fromString(orderId));
                     beerOrder.setOrderStatus(state.getId());
                     beerOrderRepository.saveAndFlush(beerOrder);
                 });

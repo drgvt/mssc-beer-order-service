@@ -51,6 +51,9 @@ public class BeerOrderManagerImpl implements BeerOrderManager {
     public void processValidationResult(UUID beerOrderId, Boolean isValid) {
         log.debug("Process Validation Result for beerOrderId: " + beerOrderId + " Valid? " + isValid);
 
+        // Ждём, пока транзакция newBeerOrder закоммитится и заказ перейдёт в VALIDATION_PENDING
+        awaitForStatus(beerOrderId, BeerOrderStatusEnum.VALIDATION_PENDING);
+
         Optional<BeerOrder> beerOrderOptional = beerOrderRepository.findById(beerOrderId);
 
         beerOrderOptional.ifPresentOrElse(beerOrder -> {
@@ -69,6 +72,7 @@ public class BeerOrderManagerImpl implements BeerOrderManager {
             }
         }, () -> log.error("Order Not Found. Id: " + beerOrderId));
     }
+
 
     @Override
     public void beerOrderAllocationPassed(BeerOrderDto beerOrderDto) {
