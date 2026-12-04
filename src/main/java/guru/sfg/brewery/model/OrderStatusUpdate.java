@@ -15,6 +15,17 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/*
+ * Этот DTO-класс представляет собой вебхук-уведомление об изменении статуса
+ * заказа (orderStatus), которое mssc-beer-order-service отправляет по HTTP POST
+ * на указанный клиентом адрес (orderStatusCallbackUrl), как только заказ
+ * переходит в статус READY (готов к выдаче).
+ *
+ * Вебхук (Webhook) — это «обратный звонок» по HTTP: когда в одном сервисе происходит
+ * важное событие (например, заказ готов), он сам отправляет HTTP POST-запрос с данными
+ * (JSON) на заранее указанный URL-адрес другого сервиса, чтобы тому не приходилось постоянно
+ * спрашивать «ну как, уже готово?».
+ */
 package guru.sfg.brewery.model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;

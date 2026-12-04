@@ -1,3 +1,9 @@
+/*
+ * Этот DTO-класс представляет собой JMS-сообщение с уведомлением о сбое резервирования
+ * (хранящее только orderId), которое beer-order-service отправляет в очередь
+ * allocation-failure, когда от склада приходит ответ с флагом allocationError = true.
+ */
+
 package guru.sfg.brewery.model.events;
 
 import lombok.AllArgsConstructor;

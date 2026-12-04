@@ -62,5 +62,10 @@ public class BeerOrder extends BaseEntity {
     private Set<BeerOrderLine> beerOrderLines;
 
     private BeerOrderStatusEnum orderStatus = BeerOrderStatusEnum.NEW;
+    /*
+     * Поле orderStatusCallbackUrl хранит HTTP-адрес (URL) внешней системы или клиента,
+     * на который mssc-beer-order-service автоматически отправит вебхук-уведомление
+     * (OrderStatusUpdate), когда заказ перейдёт в статус READY (готов к выдаче).
+     */
     private String orderStatusCallbackUrl;
 }
