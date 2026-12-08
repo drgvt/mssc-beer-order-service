@@ -15,6 +15,13 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/*
+ * BeerOrderController — это REST-контроллер для управления заказами
+ * (просмотр списка, создание нового заказа, получение деталей и отметка о выдаче)
+ * конкретного клиента по его customerId, указанному в базовом пути
+ * @RequestMapping("/api/v1/customers/{customerId}/")
+ */
+
 package guru.sfg.beer.order.service.web.controllers;
 
 import guru.sfg.beer.order.service.services.BeerOrderService;

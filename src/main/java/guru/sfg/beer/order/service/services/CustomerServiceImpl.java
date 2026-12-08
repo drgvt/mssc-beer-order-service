@@ -27,14 +27,16 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     public CustomerPagedList listCustomers(Pageable pageable) {
 
+        // Запрашивает из БД страницу клиентов согласно параметрам пагинации
         Page<Customer> customerPage = customerRepository.findAll(pageable);
 
+        // Собирает и возвращает обёртку со списком DTO-клиентов и метаданными страницы
         return new CustomerPagedList(customerPage
-                        .stream()
-                        .map(customerMapper::customerToDto)
-                        .collect(Collectors.toList()),
-                    PageRequest.of(customerPage.getPageable().getPageNumber(),
-                        customerPage.getPageable().getPageSize()),
-                        customerPage.getTotalElements());
+                .stream() // Превращает страницу в поток сущностей
+                .map(customerMapper::customerToDto) // Конвертирует каждого клиента в DTO
+                .collect(Collectors.toList()), // Собирает DTO в список
+                PageRequest.of(customerPage.getPageable().getPageNumber(), // Передаёт номер текущей страницы
+                        customerPage.getPageable().getPageSize()), // Передаёт размер страницы
+                customerPage.getTotalElements()); // Передаёт общее количество клиентов в БД
     }
 }

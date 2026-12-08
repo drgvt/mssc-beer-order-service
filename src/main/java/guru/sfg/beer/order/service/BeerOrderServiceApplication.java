@@ -5,6 +5,10 @@
  * NEW → VALIDATED → ALLOCATED → PICKED_UP (или CANCELLED при отмене), при этом координируя
  * проверку пива (beer-service) и резервирование или возврат запасов на складе
  * (inventory-service) через очереди ActiveMQ.
+ *
+ * mssc-beer-order-service — это центральный оркестратор («точка сборки» заказа), который
+ * связывает работу beer-service (справочника пива) и inventory-service (склада),
+ * чтобы довести заказ клиента до готовности
  */
 package guru.sfg.beer.order.service;
 

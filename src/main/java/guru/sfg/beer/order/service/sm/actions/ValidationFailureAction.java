@@ -1,3 +1,10 @@
+/*
+ * ValidationFailureAction — это действие-заглушка для компенсирующей транзакции,
+ * которое при провале проверки заказа (VALIDATION_PENDING ➔ VALIDATION_EXCEPTION)
+ * просто извлекает ID заказа из заголовка и записывает в лог ошибку
+ * (Compensating Transaction.... Validation Failed: ...).
+ */
+
 package guru.sfg.beer.order.service.sm.actions;
 
 import guru.sfg.beer.order.service.domain.BeerOrderEventEnum;

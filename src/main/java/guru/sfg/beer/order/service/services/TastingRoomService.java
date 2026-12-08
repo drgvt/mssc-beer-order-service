@@ -1,3 +1,9 @@
+/*
+ * Этот фоновый симулятор каждые 2 секунды (@Scheduled(fixedRate = 2000)) автоматически
+ * оформляет от имени клиента «Tasting Room» случайный заказ на 0–5 банок одного из трёх
+ * базовых сортов пива, чтобы постоянно нагружать систему и демонстрировать работу всей
+ * цепочки микросервисов.
+ */
 package guru.sfg.beer.order.service.services;
 
 import guru.sfg.beer.order.service.bootstrap.BeerOrderBootStrap;

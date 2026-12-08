@@ -1,3 +1,10 @@
+/*
+ * AllocationFailureAction — это действие машины состояний, которое при переходе
+ * заказа в статус ошибки резервирования (ALLOCATION_EXCEPTION) извлекает ID заказа
+ * из заголовка сообщения и отправляет событие AllocationFailureEvent в очередь
+ * allocation-failure.
+ */
+
 package guru.sfg.beer.order.service.sm.actions;
 
 import guru.sfg.beer.order.service.config.JmsConfig;

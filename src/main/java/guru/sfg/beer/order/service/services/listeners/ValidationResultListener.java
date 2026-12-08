@@ -1,3 +1,9 @@
+/*
+ * Этот слушатель принимает из очереди validate-order-response ответ от пивоварни
+ * (ValidateOrderResult) и передаёт результат проверки (isValid) в BeerOrderManager,
+ * чтобы перевести заказ на следующий этап (к резервированию на складе или в статус
+ * ошибки валидации).
+ */
 package guru.sfg.beer.order.service.services.listeners;
 
 import guru.sfg.beer.order.service.config.JmsConfig;

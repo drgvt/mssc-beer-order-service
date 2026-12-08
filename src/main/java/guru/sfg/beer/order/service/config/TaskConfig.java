@@ -1,3 +1,9 @@
+/*
+ * Этот конфигурационный класс включает в приложении поддержку периодических фоновых
+ * задач по расписанию (@EnableScheduling — чтобы работал симулятор TastingRoomService)
+ * и асинхронного выполнения методов (@EnableAsync), предоставляя для них простой исполнитель
+ * потоков SimpleAsyncTaskExecutor.
+ */
 package guru.sfg.beer.order.service.config;
 
 import org.springframework.context.annotation.Bean;

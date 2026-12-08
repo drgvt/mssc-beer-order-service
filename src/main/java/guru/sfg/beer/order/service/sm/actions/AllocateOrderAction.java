@@ -1,3 +1,10 @@
+/*
+ * AllocateOrderAction — это действие машины состояний, которое при переходе
+ * заказа в статус ALLOCATION_PENDING достаёт его из БД по ID, конвертирует в DTO
+ * и отправляет в очередь allocate-order запрос на резервирование пива на складе
+ * (AllocateOrderRequest)
+ */
+
 package guru.sfg.beer.order.service.sm.actions;
 
 import guru.sfg.beer.order.service.config.JmsConfig;

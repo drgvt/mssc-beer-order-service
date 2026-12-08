@@ -1,3 +1,10 @@
+/*
+ * Этот класс является HTTP-клиентом внутри сервиса заказов (beer-order-service),
+ * который через RestTemplate делает прямые синхронные GET-запросы к микросервису
+ * пивоварни (beer-service), чтобы получить карточку пива (BeerDto с названием,
+ * стилем и ценой) по его UUID или по штрихкоду UPC.
+ */
+
 package guru.sfg.beer.order.service.services.beer;
 
 import guru.sfg.brewery.model.BeerDto;

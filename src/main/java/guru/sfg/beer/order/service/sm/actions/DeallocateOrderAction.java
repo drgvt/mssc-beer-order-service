@@ -1,3 +1,10 @@
+/*
+ * DeallocateOrderAction — это действие машины состояний, которое при отмене уже
+ * зарезервированного заказа (ALLOCATED -> CANCELLED) достаёт его из БД по ID,
+ * конвертирует в DTO и отправляет в очередь deallocate-order запрос складу
+ * (DeallocateOrderRequest) на возврат банок обратно на полку.
+ */
+
 package guru.sfg.beer.order.service.sm.actions;
 
 import guru.sfg.beer.order.service.config.JmsConfig;
@@ -36,7 +43,7 @@ public class DeallocateOrderAction implements Action<BeerOrderStatusEnum, BeerOr
         Optional<BeerOrder> beerOrderOptional = beerOrderRepository.findById(UUID.fromString(beerOrderId));
 
         beerOrderOptional.ifPresentOrElse(beerOrder -> {
-            jmsTemplate.convertAndSend(JmsConfig.DEALLOCATE_ORDER_QUEUE,
+            jmsTemplate.convertAndSend(JmsConfig.DEALLOCATE_ORDER_QUEUE, // (куда, что)
                     DeallocateOrderRequest.builder()
                             .beerOrderDto(beerOrderMapper.beerOrderToDto(beerOrder))
                             .build());

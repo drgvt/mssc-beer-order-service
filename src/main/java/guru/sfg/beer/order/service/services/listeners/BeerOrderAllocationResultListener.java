@@ -1,3 +1,9 @@
+/*
+ * Этот слушатель принимает из очереди allocate-order-response ответ от склада
+ * (AllocateOrderResult) и в зависимости от флагов в нём вызывает нужный метод
+ * у BeerOrderManager, чтобы перевести заказ в состояние успешного резервирования,
+ * ожидания нехватки запасов или ошибки.
+ */
 package guru.sfg.beer.order.service.services.listeners;
 
 import guru.sfg.beer.order.service.config.JmsConfig;
