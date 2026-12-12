@@ -11,6 +11,12 @@
  * каждой сменой статуса автоматически достаёт нужный заказ из базы данных по ID из
  * заголовка сообщения, обновляет его поле orderStatus и сразу сохраняет изменение в БД
  * (saveAndFlush)
+ *
+ * Без общего перехватчика пришлось бы вручную прописывать три одинаковые строчки
+ * (достать заказ из БД -> присвоить новый статус -> вызвать saveAndFlush)
+ * в каждом из 12 переходов в BeerOrderStateMachineConfig (и даже создавать отдельные
+ * классы Action для тех переходов, где сейчас вообще никаких действий нет, например
+ * при переходе в VALIDATED или PICKED_UP)
  */
 
 package guru.sfg.beer.order.service.sm;
@@ -69,6 +75,13 @@ public class BeerOrderStateChangeInterceptor extends StateMachineInterceptorAdap
                     // Получает ссылку на сущность заказа из БД по его UUID
                     BeerOrder beerOrder = beerOrderRepository.getReferenceById(UUID.fromString(orderId));
                     // Присваивает заказу новый статус
+                    /*
+                     * В библиотеке Spring State Machine объект State — это обёртка над
+                     * состоянием, а его идентификатор (state.getId()) как раз и является
+                     * тем самым значением из нашего перечисления BeerOrderStatusEnum
+                     * (например, VALIDATED или ALLOCATED), которое мы указали первым
+                     * параметром в дженериках State<BeerOrderStatusEnum, BeerOrderEventEnum>
+                     */
                     beerOrder.setOrderStatus(state.getId());
                     // Немедленно записывает обновлённый статус в базу данных
                     beerOrderRepository.saveAndFlush(beerOrder);
